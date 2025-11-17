@@ -1,0 +1,24 @@
+<div class="dashboard-container">
+  <div class="dashboard-card">
+    <div class="header">
+      <h1>Dashboard</h1>
+      <button (click)="logout()" class="logout-btn">ออกจากระบบ</button>
+    </div>
+
+    <div *ngIf="isLoading" class="loading">
+      <p>กำลังโหลดข้อมูล...</p>
+    </div>
+
+    <div *ngIf="!isLoading && error" class="error-message">
+      <p>{{ error }}</p>
+    </div>
+
+    <div *ngIf="!isLoading && !error && username" class="welcome-section">
+      <div class="welcome-icon">👋</div>
+      <h2>ยินดีต้อนรับ</h2>
+      <p class="username">{{ username }}</p>
+      <p class="subtitle">คุณได้เข้าสู่ระบบสำเร็จแล้ว</p>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,58 @@
+<div class="register-container">
+  <div class="register-card">
+    <h2>สมัครสมาชิก</h2>
+    <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          [(ngModel)]="username"
+          required
+          minlength="3"
+          maxlength="100"
+          placeholder="Enter username"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          minlength="6"
+          placeholder="Enter password (min 6 characters)"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          [(ngModel)]="confirmPassword"
+          required
+          minlength="6"
+          placeholder="Confirm your password"
+        />
+      </div>
+
+      <div *ngIf="message" class="message" [class.error]="!message.includes('successful')">
+        {{ message }}
+      </div>
+
+      <button type="submit" [disabled]="isLoading" class="submit-btn">
+        {{ isLoading ? 'กำลังสมัคร...' : 'สมัครสมาชิก' }}
+      </button>
+    </form>
+
+    <div class="login-link">
+      <p>มีบัญชีแล้ว? <a routerLink="/login">เข้าสู่ระบบ</a></p>
+    </div>
+  </div>
+</div>

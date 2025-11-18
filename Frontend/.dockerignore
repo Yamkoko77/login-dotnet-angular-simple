@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.angular/
+.vscode/
+*.log
+.DS_Store
+coverage/
+.nyc_output/
+
